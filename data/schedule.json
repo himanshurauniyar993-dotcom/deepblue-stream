@@ -1,0 +1,13 @@
+{
+ "loop": false,
+ "episodes": [
+  {
+   "id": "ep01",
+   "title": "Episode 1",
+   "start": 1797685800000,
+   "duration": 1420.044,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep01/index.m3u8",
+   "status": "ready"
+  }
+ ]
+}
