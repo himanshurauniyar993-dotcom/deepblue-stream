@@ -1,17 +1,7 @@
 {
  "settings": {
   "first_start": 1797692580000,
-  "playlist": [
-   "test"
-  ]
+  "playlist": []
  },
- "episodes": [
-  {
-   "id": "test",
-   "title": "test",
-   "url": "",
-   "status": "ready",
-   "duration": 20
-  }
- ]
+ "episodes": []
 }
