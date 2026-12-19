@@ -1,18 +1,7 @@
 {
  "settings": {
   "first_start": 1797692580000,
-  "playlist": [
-   "ep01"
-  ]
+  "playlist": []
  },
- "episodes": [
-  {
-   "id": "ep01",
-   "title": "Episode 1",
-   "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Kaiju%20No%20%208%20S01E01%20%5BRareToonsIndia%5D_1080P%20FHD.mp4?download=true",
-   "status": "ready",
-   "error": null,
-   "duration": 1420.0436359999953
-  }
- ]
+ "episodes": []
 }
