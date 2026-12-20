@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin</title>
+<style>
+:root{--abyss:#040b1c;--tide:#0b1f4d;--foam:#e8f1ff;--haze:#7f93bd;--beam:#5cc8ff;--ok:#6ee7a8;--bad:#ff8a80;--warn:#ffb86b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--tide) 0,var(--abyss) 30%) fixed;color:var(--foam);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:8px}
+a{color:var(--beam)}
+section{margin-top:18px;padding-top:14px;border-top:1px solid rgba(127,147,189,.3)}
+label{display:block;margin-bottom:6px;color:var(--haze)}
+input,textarea{width:100%;font:inherit;color:var(--foam);background:rgba(4,11,28,.7);border:1px solid var(--haze);border-radius:10px;padding:10px}
+textarea{resize:vertical}
+button{font:inherit;color:var(--foam);background:transparent;border:1px solid var(--haze);border-radius:10px;padding:10px 14px;min-height:44px;margin-top:8px}
+button.go{background:var(--beam);color:var(--abyss);border-color:var(--beam);font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--beam);outline-offset:2px}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{padding:10px 0;border-bottom:1px solid rgba(127,147,189,.2)}
+li .t{font-weight:700}
+li .s{color:var(--haze);font-size:.9rem;margin:2px 0}
+li .s.ready{color:var(--ok)} li .s.failed{color:var(--bad)} li .s.processing{color:var(--warn)}
+li button{margin-top:4px;min-height:36px;padding:4px 12px}
+#note{color:var(--warn);min-height:1.4em;margin-top:12px}
+#lib li label{display:flex;gap:12px;align-items:center}
+#lib input{width:auto;min-width:24px;height:24px;padding:0}
+#sch{white-space:pre-wrap;color:var(--haze);font:inherit;font-size:.9rem;margin:8px 0 0}
+.hint{color:var(--haze);font-size:.9rem;margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <header><b>Admin</b><a href="index.html">&larr; प्लेयर</a></header>
+  <p id="note"></p>
+
+  <section id="tokbox">
+    <label for="repo">GitHub रेपो (जैसे username/deepblue-stream)</label>
+    <input id="repo" autocomplete="off" placeholder="username/deepblue-stream">
+    <label for="token" style="margin-top:10px">GitHub टोकन (सिर्फ़ इसी रेपो के लिए, Contents: Read and write)</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+    <button id="saveTok">सेव कीजिए</button>
+    <p class="hint">टोकन और रेपो का नाम सिर्फ़ इसी फ़ोन के ब्राउज़र में रहेंगे।</p>
+  </section>
+  <section id="tokok" hidden>
+    <div class="row"><span>GitHub जुड़ा है</span><button id="chgTok">बदलिए</button></div>
+  </section>
+
+  <section>
+    <label for="start">पहला एपिसोड कब शुरू हो</label>
+    <input id="start" type="datetime-local">
+    <button id="saveStart">समय सेव कीजिए</button>
+    <button id="startNow">अभी से शुरू (30 सेकंड बाद)</button>
+  </section>
+
+  <section>
+    <label for="links">वीडियो लिंक (हर लाइन में एक)</label>
+    <textarea id="links" rows="5" placeholder="https://...&#10;नाम | https://..."></textarea>
+    <button id="add" class="go">कतार में जोड़िए</button>
+    <p class="hint">जोड़ने के बाद Kaggle नोटबुक में &#9654; दबाइए। फिर यहाँ रिफ्रेश कीजिए।</p>
+    <p class="hint"><a href="https://www.kaggle.com/code" target="_blank" rel="noopener">Kaggle खोलिए</a></p>
+  </section>
+
+  <section>
+    <div class="row"><b>एन्कोड हो चुके वीडियो</b><button id="libLoad">सूची लाइए</button></div>
+    <p class="hint">जो वीडियो पहले से बन चुके हैं उन्हें टिक कीजिए। जिस क्रम में टिक करेंगे, उसी क्रम में चलेंगे। फिर ऊपर पहले एपिसोड का समय डालकर नीचे का बटन दबाइए।</p>
+    <ul id="lib"></ul>
+    <button id="libStart" class="go">चुने हुए को ऊपर वाले समय पर लगाइए</button>
+    <button id="libNow" class="go">चुने हुए को अभी से शुरू कीजिए</button>
+  </section>
+
+  <section>
+    <div class="row"><b>एपिसोड</b><button id="refresh">रिफ्रेश</button></div>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <div class="row"><b>चलता शेड्यूल (जो प्लेयर देखता है)</b><button id="chk">जाँचिए</button></div>
+    <pre id="sch"></pre>
+  </section>
+</main>
+
+<script>
+const LABEL = { queued: 'कतार में', processing: 'बन रहा है', ready: 'तैयार', failed: 'फ़ेल' };
+const $ = id => document.getElementById(id);
+
+let token = '', repo = '';
+try { token = localStorage.getItem('gh_token') || ''; repo = localStorage.getItem('gh_repo') || ''; } catch (e) {}
+
+const say = t => { $('note').textContent = t; };
+const toLocal = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+function showTok() {
+  const ok = !!(token && repo);
+  $('tokbox').hidden = ok;
+  $('tokok').hidden = !ok;
+}
+
+// ---- GitHub: the repo is the database (data/queue.json, data/schedule.json) ----
+const api = path => 'https://api.github.com/repos/' + repo + '/contents/' + path;
+const hdr = () => ({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+
+async function ghRead(path) {
+  if (!token || !repo) throw new Error('पहले GitHub रेपो और टोकन सेव कीजिए');
+  const r = await fetch(api(path) + '?t=' + Date.now(), { headers: hdr(), cache: 'no-store' });
+  if (r.status === 404) return { data: null, sha: null };
+  if (!r.ok) throw new Error(path + ' पढ़ नहीं पाया (' + r.status + ')। रेपो का नाम और टोकन जाँचिए।');
+  const j = await r.json();
+  const bin = atob(j.content.replace(/\n/g, ''));
+  const txt = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  return { data: JSON.parse(txt), sha: j.sha };
+}
+
+async function ghWrite(path, obj, msg) {
+  for (let i = 0; i < 3; i++) {
+    const cur = await ghRead(path);            // fresh sha right before writing
+    const bytes = new TextEncoder().encode(JSON.stringify(obj, null, 1));
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    const body = { message: msg, content: btoa(bin) };
+    if (cur.sha) body.sha = cur.sha;
+    const r = await fetch(api(path), { method: 'PUT', headers: { ...hdr(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.ok) return;
+    if (r.status !== 409 && r.status !== 422) throw new Error(path + ' सेव नहीं हुआ (' + r.status + ')');
+  }
+  throw new Error(path + ' सेव नहीं हो पाया, एक बार फिर कोशिश कीजिए');
+}
+
+async function load() {
+  const f = await ghRead('data/queue.json');
+  const q = f.data || {};
+  q.settings = q.settings || {};
+  q.episodes = q.episodes || [];
+  return q;
+}
+const saveQueue = q => ghWrite('data/queue.json', q, 'admin: queue');
+
+// ready episodes in play order (settings.playlist when chosen from the library, else queue order)
+function readyList(q) {
+  const ready = q.episodes.filter(e => e.status === 'ready');
+  const order = q.settings.playlist;
+  if (!order || !order.length) return ready;
+  return order.map(id => ready.find(e => e.id === id)).filter(Boolean);
+}
+
+function buildSchedule(q) {
+  let t = q.settings.first_start;
+  if (!t) return null;
+  const gap = (q.settings.gap || 0) * 1000;
+  const eps = [];
+  for (const e of readyList(q)) {
+    eps.push({ id: e.id, title: e.title, start: t, duration: e.duration, playlist: 'https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/' + e.id + '/index.m3u8', status: 'ready' });
+    t += e.duration * 1000 + gap;
+  }
+  return { loop: false, episodes: eps };
+}
+
+async function publish(q) {
+  const s = buildSchedule(q);
+  if (!s) throw new Error('पहले पहले एपिसोड का समय चुनकर सेव कीजिए');
+  if (!s.episodes.length) throw new Error('समय सेव हो गया, पर कतार में कोई एपिसोड तैयार (ready) नहीं है, इसलिए चलता शेड्यूल नहीं बदला');
+  const last = s.episodes[s.episodes.length - 1];
+  const endAt = last.start + last.duration * 1000;
+  if (endAt < Date.now()) throw new Error('समय बीत चुका है: आख़िरी एपिसोड ' + new Date(endAt).toLocaleString() + ' पर ख़त्म हो चुका। नया समय चुनिए, या "अभी से शुरू" दबाइए।');
+  await ghWrite('data/schedule.json', s, 'admin: schedule');
+}
+
+function render(q) {
+  $('start').value = q.settings.first_start ? toLocal(q.settings.first_start) : '';
+  const ul = $('list');
+  ul.textContent = '';
+  if (!q.episodes.length) { ul.textContent = 'अभी कोई एपिसोड नहीं।'; return; }
+  let t = q.settings.first_start || null;
+  const gap = (q.settings.gap || 0) * 1000;
+  const when = new Map();
+  for (const e of readyList(q)) { if (t != null) { when.set(e.id, t); t += e.duration * 1000 + gap; } }
+  for (const e of q.episodes) {
+    const li = document.createElement('li');
+    const a = document.createElement('div'); a.className = 't'; a.textContent = e.title || e.id;
+    const b = document.createElement('div'); b.className = 's ' + e.status;
+    let txt = LABEL[e.status] || e.status;
+    if (e.status === 'ready') txt += when.has(e.id) ? ' · ' + new Date(when.get(e.id)).toLocaleString() : ' · शेड्यूल में नहीं';
+    if (e.error) txt += ' · ' + e.error;
+    b.textContent = txt;
+    const x = document.createElement('button'); x.textContent = 'हटाइए'; x.onclick = () => run(() => remove(e.id));
+    li.append(a, b, x);
+    ul.append(li);
+  }
+}
+
+async function run(fn) {
+  try { say('चल रहा है...'); await fn(); say('हो गया'); }
+  catch (e) { say('एरर: ' + e.message); }
+}
+async function refresh() { render(await load()); }
+
+async function remove(id) {
+  const q = await load();
+  q.episodes = q.episodes.filter(e => e.id !== id);
+  if (q.settings.playlist) q.settings.playlist = q.settings.playlist.filter(x => x !== id);
+  await saveQueue(q);
+  await publish(q);
+  render(q);
+}
+
+$('saveTok').onclick = () => {
+  repo = $('repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+  token = $('token').value.trim();
+  try { localStorage.setItem('gh_token', token); localStorage.setItem('gh_repo', repo); } catch (e) {}
+  $('token').value = '';
+  showTok();
+  run(refresh);
+};
+$('chgTok').onclick = () => {
+  token = '';
+  try { localStorage.removeItem('gh_token'); } catch (e) {}
+  $('repo').value = repo;
+  showTok();
+};
+$('refresh').onclick = () => run(refresh);
+
+$('saveStart').onclick = () => run(async () => {
+  const v = $('start').value;
+  if (!v) throw new Error('पहले समय चुनिए');
+  const q = await load();
+  q.settings.first_start = new Date(v).getTime();
+  await saveQueue(q);
+  await publish(q);
+  render(q);
+});
+
+$('add').onclick = () => run(async () => {
+  const lines = $('links').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!lines.length) throw new Error('पहले लिंक डालिए');
+  const q = await load();
+  let n = Math.max(0, ...q.episodes.map(e => +((e.id.match(/^ep(\d+)$/) || [])[1] || 0)));
+  for (const l of lines) {
+    n++;
+    let title = 'Episode ' + n, url = l;
+    if (l.includes('|')) {
+      const i = l.indexOf('|');
+      title = l.slice(0, i).trim() || title;
+      url = l.slice(i + 1).trim();
+    }
+    q.episodes.push({ id: 'ep' + String(n).padStart(2, '0'), title, url, status: 'queued' });
+  }
+  await saveQueue(q);
+  $('links').value = '';
+  render(q);
+});
+
+// what the player really reads (same address as this page: the Worker's /schedule)
+$('chk').onclick = () => run(async () => {
+  const r = await fetch('/schedule?t=' + Date.now(), { cache: 'no-store' });
+  const s = await r.json();
+  if (!r.ok) throw new Error('/schedule: ' + (s.error || r.status));
+  const eps = s.episodes || [];
+  let t = 'अभी (सर्वर घड़ी): ' + new Date(s.serverNow || Date.now()).toLocaleString() + '\nloop: ' + (s.loop ? 'हाँ (टेस्ट मोड)' : 'नहीं') + '\nएपिसोड: ' + eps.length + '\n';
+  eps.forEach(e => {
+    t += '\n' + e.id + ' [' + e.status + ']\n  ' + new Date(e.start).toLocaleString() + ' से ' + new Date(e.start + e.duration * 1000).toLocaleString() + '\n';
+  });
+  $('sch').textContent = t;
+});
+
+// ---- videos already encoded in the Hugging Face dataset: pick, order, schedule ----
+const DS_REPO = 'jpingovernmen/watch-party-files';
+const TREE_API = 'https://huggingface.co/api/datasets/' + DS_REPO + '/tree/main';
+const DS_RES = 'https://huggingface.co/datasets/' + DS_REPO + '/resolve/main/';
+let lib = [], picked = [];
+
+async function getText(u) {
+  const r = await fetch(u, { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.text();
+}
+const extinfSum = t => t.split('\n').filter(l => l.startsWith('#EXTINF:')).reduce((s, l) => s + parseFloat(l.slice(8)), 0);
+
+async function probeFolder(id) {
+  const url = DS_RES + id + '/index.m3u8';
+  const txt = await getText(url);
+  if (!txt.includes('#EXT-X-STREAM-INF')) return { id, dur: extinfSum(txt), qual: 'एक क्वालिटी' };
+  const L = txt.split('\n').map(s => s.trim());
+  let best = null;
+  const heights = [];
+  for (let i = 0; i < L.length; i++) {
+    const m = L[i].match(/BANDWIDTH=(\d+).*RESOLUTION=\d+x(\d+)/);
+    if (m && L[i + 1]) { heights.push(+m[2]); if (!best || +m[1] > best.bw) best = { bw: +m[1], uri: L[i + 1] }; }
+  }
+  if (!best) throw new Error('no variants');
+  const dur = extinfSum(await getText(new URL(best.uri, url).href));
+  return { id, dur, qual: heights.sort((x, y) => y - x).join('p + ') + 'p' };
+}
+
+const fmtDur = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+
+function renderLib() {
+  const ul = $('lib');
+  ul.textContent = '';
+  lib.forEach(v => {
+    const li = document.createElement('li');
+    const lab = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = picked.includes(v.id);
+    cb.onchange = () => { picked = cb.checked ? picked.concat(v.id) : picked.filter(x => x !== v.id); renderLib(); };
+    const n = picked.indexOf(v.id);
+    const sp = document.createElement('span');
+    sp.textContent = (n >= 0 ? '#' + (n + 1) + '  ' : '') + v.id + ' · ' + v.qual + ' · ' + fmtDur(v.dur);
+    lab.append(cb, sp);
+    li.append(lab);
+    ul.append(li);
+  });
+}
+
+$('libLoad').onclick = () => run(async () => {
+  const r = await fetch(TREE_API + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('सूची नहीं मिली (' + r.status + ')');
+  const dirs = (await r.json()).filter(x => x.type === 'directory').map(x => x.path.split('/').pop());
+  const res = await Promise.all(dirs.map(d => probeFolder(d).catch(() => null)));
+  lib = res.filter(Boolean).sort((x, y) => x.id.localeCompare(y.id, undefined, { numeric: true }));
+  picked = picked.filter(id => lib.some(x => x.id === id));
+  renderLib();
+  if (!lib.length) throw new Error('कोई तैयार वीडियो नहीं मिला');
+});
+
+async function startLib(ms) {
+  if (!picked.length) throw new Error('पहले ऊपर से वीडियो टिक कीजिए');
+  const q = await load();
+  q.settings.first_start = ms;
+  q.settings.playlist = picked.slice();
+  for (const id of picked) {
+    const f = lib.find(x => x.id === id);
+    const e = q.episodes.find(x => x.id === id);
+    if (e) { e.status = 'ready'; e.duration = f.dur; e.error = null; }
+    else q.episodes.push({ id, title: id, url: '', status: 'ready', duration: f.dur });
+  }
+  await saveQueue(q);
+  await publish(q);
+  render(q);
+}
+$('libStart').onclick = () => run(async () => {
+  const v = $('start').value;
+  if (!v) throw new Error('पहले पहले एपिसोड का समय चुनिए');
+  await startLib(new Date(v).getTime());
+});
+$('libNow').onclick = () => run(() => startLib(Date.now() + 30000));
+
+$('startNow').onclick = () => run(async () => {
+  const q = await load();
+  q.settings.first_start = Date.now() + 30000;
+  await saveQueue(q);
+  await publish(q);
+  render(q);
+});
+
+$('repo').value = repo;
+showTok();
+if (token && repo) run(refresh);
+</script>
+</body>
+</html>
