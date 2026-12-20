@@ -2,3 +2,7 @@ name = "deepblue-stream"
 main = "worker/stream_worker.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
+
+# the web pages (index.html, admin.html) are served from this folder
+[assets]
+directory = "./player"
