@@ -1,8 +1,10 @@
 {
  "settings": {
-  "first_start": 1797773100000,
+  "first_start": 1797937620000,
   "playlist": [
-   "ep01"
+   "ep02",
+   "ep01",
+   "ep03"
   ]
  },
  "episodes": [
@@ -11,7 +13,22 @@
    "title": "ep01",
    "url": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep01/index.m3u8",
    "status": "ready",
-   "duration": 1420.0436359999953
+   "duration": 1420.0436359999953,
+   "error": null
+  },
+  {
+   "id": "ep02",
+   "title": "ep02",
+   "url": "",
+   "status": "ready",
+   "duration": 61.09436599999997
+  },
+  {
+   "id": "ep03",
+   "title": "ep03",
+   "url": "",
+   "status": "ready",
+   "duration": 710.5433350000019
   }
  ]
 }
