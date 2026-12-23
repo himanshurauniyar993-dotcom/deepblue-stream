@@ -4,7 +4,7 @@
   {
    "id": "ep02",
    "title": "ep02",
-   "start": 1797937620000,
+   "start": 1798045417814,
    "duration": 61.09436599999997,
    "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep02/index.m3u8",
    "status": "ready"
@@ -12,17 +12,9 @@
   {
    "id": "ep01",
    "title": "ep01",
-   "start": 1797937681094.366,
+   "start": 1798045478908.366,
    "duration": 1420.0436359999953,
    "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep01/index.m3u8",
-   "status": "ready"
-  },
-  {
-   "id": "ep03",
-   "title": "ep03",
-   "start": 1797939101138.002,
-   "duration": 710.5433350000019,
-   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep03/index.m3u8",
    "status": "ready"
   }
  ]
