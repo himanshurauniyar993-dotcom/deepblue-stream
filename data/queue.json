@@ -1,8 +1,8 @@
 {
  "settings": {
-  "first_start": 1798122741510,
+  "first_start": 1798122868758,
   "playlist": [
-   "ep07"
+   "ep04"
   ],
   "titles": {
    "ep01": "yoo"
@@ -46,6 +46,13 @@
    "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Bandbudh%20aur%20Budbak%202.0%20S01E01%20%5BRareToonsIndia%5D.mkv?download=true",
    "status": "ready",
    "error": null,
+   "duration": 805.76
+  },
+  {
+   "id": "ep04",
+   "title": "ep04",
+   "url": "",
+   "status": "ready",
    "duration": 805.76
   }
  ]
