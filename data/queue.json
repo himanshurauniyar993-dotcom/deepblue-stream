@@ -1,7 +1,10 @@
 {
  "settings": {
   "first_start": 1798113775523,
-  "playlist": []
+  "playlist": [],
+  "titles": {
+   "ep01": "yoo"
+  }
  },
  "episodes": [
   {
