@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Deep Blue Admin</title>
+<style>
+:root{--bg:#060c1d;--panel:#0d1630;--line:#1c2b55;--text:#e8f0ff;--dim:#8a9bc4;--accent:#5cc8ff;--ok:#5fe3a1;--warn:#ffc46b;--bad:#ff8c8c;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 20px}
+h1{font-size:1.2rem;margin:0;font-weight:650}
+h1 span{color:var(--dim);font-weight:400}
+a{color:var(--accent);text-decoration:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+h2{font-size:1rem;font-weight:600;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sub{color:var(--dim);font-size:.88rem;margin:0 0 12px}
+label{display:block;color:var(--dim);font-size:.88rem;margin:12px 0 6px}
+input[type=text],input[type=password],input[type=datetime-local],textarea{width:100%;font:inherit;color:var(--text);background:#081027;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color-scheme:dark}
+textarea{resize:vertical;min-height:96px}
+button{font:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#04101f;font-weight:650;width:100%;margin-top:14px}
+button.small{min-height:36px;padding:6px 12px;font-size:.9rem}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-child,#connOk{border-top:0}
+.row .grow{flex:1;min-width:0}
+.row .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .meta{color:var(--dim);font-size:.86rem}
+#lib label.pick{display:flex;align-items:center;gap:12px;margin:0;color:var(--text);font-size:1rem;flex:1;min-width:0;cursor:pointer}
+.thumb{width:96px;height:54px;border-radius:8px;object-fit:cover;background:#081027;flex:none;border:1px solid var(--line)}
+.thumb.none{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:.7rem}
+.bar{height:8px;border-radius:4px;background:#081027;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s}
+.bar.mini{height:5px;margin:6px 0 0}
+.chip.run{color:var(--accent);border-color:rgba(92,200,255,.5)}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .top{display:flex;justify-content:space-between;gap:10px}
+#lib input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.ord{min-width:26px;height:26px;border-radius:13px;background:var(--accent);color:#04101f;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;text-align:center;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:.95rem;cursor:pointer}
+.seg input:checked+label{border-color:var(--accent);background:rgba(92,200,255,.12);color:var(--accent)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim);flex:none}
+.chip.live,.chip.ready{color:var(--ok);border-color:rgba(95,227,161,.45)}
+.chip.next,.chip.processing{color:var(--warn);border-color:rgba(255,196,107,.45)}
+.chip.failed{color:var(--bad);border-color:rgba(255,140,140,.45)}
+.empty{color:var(--dim);font-size:.92rem;padding:8px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--dim);font-size:1.2rem}
+details[open] summary::after{content:"\2212"}
+details .body{margin-top:12px}
+.link{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.link:first-of-type{border-top:0}
+.link code{font:.82rem ui-monospace,Menlo,Consolas,monospace;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;padding:12px 14px;border-radius:12px;background:#12204a;border:1px solid var(--line);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+#toast.show{opacity:1;transform:none;pointer-events:auto}
+#toast.err{border-color:var(--bad)}
+#toast.ok{border-color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Deep Blue <span>Admin</span></h1><a href="/">Open player</a></header>
+
+  <section id="conn">
+    <div id="connForm">
+      <h2>Connect</h2>
+      <p class="sub">Your GitHub repo stores the queue and the schedule. The token stays in this browser only.</p>
+      <label for="repo">Repository</label>
+      <input id="repo" type="text" placeholder="username/deepblue-stream" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <label for="token">Access token (Contents and Actions: read and write)</label>
+      <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+      <button id="connect" class="primary">Connect</button>
+    </div>
+    <div id="connOk" class="row" hidden>
+      <div class="grow"><div class="name" id="connText"></div><div class="meta">Token saved in this browser</div></div>
+      <button id="change" class="small">Change</button>
+    </div>
+  </section>
+
+  <section id="encStatus" hidden>
+    <h2>Encoder <span class="chip" id="encChip"></span></h2>
+    <p class="sub" id="encMsg"></p>
+    <div class="bar"><i id="encBar"></i></div>
+    <ul id="encItems"></ul>
+  </section>
+
+  <section>
+    <h2>Schedule a show <button id="libRefresh" class="small">Refresh</button></h2>
+    <p class="sub">Newest first. Tick the videos in the order they should play.</p>
+    <ul id="lib"></ul>
+    <p id="libEmpty" class="empty" hidden>No encoded videos found yet.</p>
+    <button id="libMore" class="small" hidden>Show more</button>
+    <p class="sub" style="margin-top:10px">Videos without a picture? <button id="libPrev" class="small">Make previews</button></p>
+    <label>Start</label>
+    <div class="seg">
+      <input type="radio" name="when" id="wNow" value="now" checked><label for="wNow">Now</label>
+      <input type="radio" name="when" id="wAt" value="at"><label for="wAt">At a time</label>
+    </div>
+    <div id="atBox" hidden><label for="at">Start time (your local time)</label><input id="at" type="datetime-local"></div>
+    <button id="go" class="primary">Schedule selected</button>
+  </section>
+
+  <section>
+    <h2>On air <button id="schRefresh" class="small">Refresh</button></h2>
+    <p class="sub" id="schNote">Loading…</p>
+    <ul id="sch"></ul>
+  </section>
+
+  <section>
+    <h2>Encode new videos</h2>
+    <p class="sub">Name the video, paste its direct link, add it to the queue, then run the encoder.</p>
+    <label for="newName">Name</label>
+    <input id="newName" type="text" placeholder="Episode 5" autocomplete="off">
+    <label for="newLink">Direct video link</label>
+    <input id="newLink" type="text" placeholder="https://..." autocapitalize="off" autocomplete="off" spellcheck="false">
+    <button id="add" class="primary">Add to queue</button>
+    <details style="margin-top:12px"><summary>Add several at once</summary>
+      <div class="body">
+        <textarea id="links" placeholder="Episode 6 | https://example.com/ep6.mkv&#10;https://example.com/ep7.mkv" spellcheck="false"></textarea>
+        <button id="addMany" class="primary">Add all</button>
+      </div>
+    </details>
+    <h2 style="margin-top:20px">Queue <button id="queueRefresh" class="small">Refresh</button></h2>
+    <ul id="queue"></ul>
+    <button id="runEnc" class="primary">Run encoder now</button>
+    <p class="sub" style="margin-top:8px">Starts the encoder on Kaggle. Progress appears at the top of this page.</p>
+  </section>
+
+  <section>
+    <h2>Stream links</h2>
+    <p class="sub">Open these in VLC or any TV app. Tap to copy.</p>
+    <div class="link"><code id="l720"></code><button class="small" data-copy="/stream.m3u8">720p</button></div>
+    <div class="link"><code id="l1080"></code><button class="small" data-copy="/stream_hd.m3u8">1080p</button></div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = '', repo = '';
+try { token = localStorage.getItem('gh_token') || ''; repo = localStorage.getItem('gh_repo') || ''; } catch (e) {}
+
+// ---- messages ----
+let toastTimer;
+function toast(msg, kind) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'show ' + (kind || '');
+  clearTimeout(toastTimer);
+  if (kind !== 'err') toastTimer = setTimeout(() => { t.className = ''; }, 3200);
+}
+$('toast').onclick = () => { $('toast').className = ''; };
+async function run(fn) {
+  try { toast('Working…'); await fn(); toast('Done', 'ok'); }
+  catch (e) { toast(e.message || String(e), 'err'); }
+}
+
+function showConn() {
+  const ok = !!(token && repo);
+  $('connForm').hidden = ok;
+  $('connOk').hidden = !ok;
+  $('connText').textContent = ok ? 'Connected to ' + repo : '';
+}
+
+// ---- GitHub: the repo is the database (data/queue.json, data/schedule.json) ----
+const api = path => 'https://api.github.com/repos/' + repo + '/contents/' + path;
+const hdr = () => ({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+
+async function ghRead(path) {
+  if (!token || !repo) throw new Error('Connect your GitHub repository first.');
+  const r = await fetch(api(path) + '?t=' + Date.now(), { headers: hdr(), cache: 'no-store' });
+  if (r.status === 404) return { data: null, sha: null };
+  if (!r.ok) throw new Error('Could not read ' + path + ' (HTTP ' + r.status + '). Check the repository name and the token.');
+  const j = await r.json();
+  const bin = atob(j.content.replace(/\n/g, ''));
+  const txt = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+  return { data: JSON.parse(txt), sha: j.sha };
+}
+
+async function ghWrite(path, obj, msg) {
+  for (let i = 0; i < 3; i++) {
+    const cur = await ghRead(path);            // fresh sha right before writing
+    const bytes = new TextEncoder().encode(JSON.stringify(obj, null, 1));
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    const body = { message: msg, content: btoa(bin) };
+    if (cur.sha) body.sha = cur.sha;
+    const r = await fetch(api(path), { method: 'PUT', headers: { ...hdr(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (r.ok) return;
+    if (r.status !== 409 && r.status !== 422) throw new Error('Could not save ' + path + ' (HTTP ' + r.status + ').');
+  }
+  throw new Error('Could not save ' + path + '. Please try again.');
+}
+
+async function load() {
+  const f = await ghRead('data/queue.json');
+  const q = f.data || {};
+  q.settings = q.settings || {};
+  q.episodes = q.episodes || [];
+  return q;
+}
+const saveQueue = q => ghWrite('data/queue.json', q, 'admin: queue');
+
+// ready episodes in play order (settings.playlist when chosen from the library, else queue order)
+function readyList(q) {
+  const ready = q.episodes.filter(e => e.status === 'ready');
+  const order = q.settings.playlist;
+  if (!order || !order.length) return ready;
+  return order.map(id => ready.find(e => e.id === id)).filter(Boolean);
+}
+
+function buildSchedule(q) {
+  let t = q.settings.first_start;
+  if (!t) return null;
+  const gap = (q.settings.gap || 0) * 1000;
+  const eps = [];
+  for (const e of readyList(q)) {
+    eps.push({ id: e.id, title: e.title, start: t, duration: e.duration, playlist: 'https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/' + e.id + '/index.m3u8', status: 'ready' });
+    t += e.duration * 1000 + gap;
+  }
+  return { loop: false, episodes: eps };
+}
+
+async function publish(q) {
+  const s = buildSchedule(q);
+  if (!s) throw new Error('Choose a start time first.');
+  if (!s.episodes.length) throw new Error('Saved, but no video is ready, so the live schedule was not changed.');
+  const last = s.episodes[s.episodes.length - 1];
+  const endAt = last.start + last.duration * 1000;
+  if (endAt < Date.now()) throw new Error('That time is in the past: the last video would have ended at ' + new Date(endAt).toLocaleString() + '. Choose "Now" or a later time.');
+  await ghWrite('data/schedule.json', s, 'admin: schedule');
+}
+
+// ---- library: videos already encoded (listed by the Worker, so no cross-site request from this page) ----
+let lib = [], picked = [];
+const fmtDur = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
+
+let libShow = 30;
+const THUMB = id => 'https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/' + id + '/thumb.jpg';
+let titles = {};
+const nameOf = id => titles[id] || id;
+function thumbEl(id) {
+  const img = document.createElement('img');
+  img.className = 'thumb'; img.loading = 'lazy'; img.alt = ''; img.src = THUMB(id);
+  img.onerror = () => { const d = document.createElement('div'); d.className = 'thumb none'; d.textContent = 'No preview'; img.replaceWith(d); };
+  return img;
+}
+function renderLib() {
+  const ul = $('lib');
+  ul.textContent = '';
+  $('libEmpty').hidden = lib.length > 0;
+  $('libMore').hidden = lib.length <= libShow;
+  $('libMore').textContent = 'Show more (' + (lib.length - libShow) + ' older)';
+  lib.slice(0, libShow).forEach(v => {
+    const li = document.createElement('li');
+    li.className = 'row';
+    const lab = document.createElement('label');
+    lab.className = 'pick';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = picked.includes(v.id);
+    cb.onchange = () => { picked = cb.checked ? picked.concat(v.id) : picked.filter(x => x !== v.id); renderLib(); };
+    const box = document.createElement('span');
+    box.className = 'grow';
+    const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = nameOf(v.id);
+    const mt = document.createElement('div'); mt.className = 'meta';
+    mt.textContent = (nameOf(v.id) !== v.id ? v.id + ' · ' : '') + (v.qual ? v.qual + ' · ' + fmtDur(v.dur) : 'details load when scheduled');
+    box.append(nm, mt);
+    lab.append(cb, thumbEl(v.id), box);
+    const n = picked.indexOf(v.id);
+    if (n >= 0) { const o = document.createElement('span'); o.className = 'ord'; o.textContent = n + 1; lab.append(o); }
+    const rn = document.createElement('button');
+    rn.className = 'small'; rn.textContent = 'Rename'; rn.onclick = () => run(() => renameEp(v.id));
+    li.append(lab, rn);
+    ul.append(li);
+  });
+}
+
+async function renameEp(id) {
+  const v = prompt('Name for ' + id, nameOf(id));
+  if (v === null) return;
+  const name = v.trim() || id;
+  const q = await load();
+  q.settings.titles = q.settings.titles || {};
+  if (name === id) delete q.settings.titles[id]; else q.settings.titles[id] = name;
+  const e = q.episodes.find(x => x.id === id);
+  if (e) e.title = name;
+  await saveQueue(q);
+  renderQueue(q);
+  if (q.settings.first_start && readyList(q).length) { try { await publish(q); } catch (err) { /* schedule already over: nothing to update */ } }
+}
+
+// older videos come without length and quality: look them up only for the ones that are ticked
+async function ensureMeta(ids) {
+  const need = ids.filter(id => !(lib.find(x => x.id === id) || {}).dur);
+  if (!need.length) return;
+  const r = await fetch('/library?probe=' + encodeURIComponent(need.join(',')), { cache: 'no-store' });
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.error || 'Could not read the video details (HTTP ' + r.status + ').');
+  for (const m of j.items || []) { const k = lib.findIndex(x => x.id === m.id); if (k >= 0) lib[k] = m; }
+  const bad = need.filter(id => !(lib.find(x => x.id === id) || {}).dur);
+  if (bad.length) throw new Error('No playable video found in: ' + bad.join(', '));
+  renderLib();
+}
+
+async function loadLibrary() {
+  const r = await fetch('/library?t=' + Date.now(), { cache: 'no-store' });
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.error || 'Could not load the library (HTTP ' + r.status + ').');
+  lib = j.items || [];
+  picked = picked.filter(id => lib.some(x => x.id === id));
+  renderLib();
+}
+
+async function startLib(ms) {
+  if (!picked.length) throw new Error('Tick at least one video first.');
+  await ensureMeta(picked);
+  const q = await load();
+  q.settings.first_start = ms;
+  q.settings.playlist = picked.slice();
+  for (const id of picked) {
+    const f = lib.find(x => x.id === id);
+    const e = q.episodes.find(x => x.id === id);
+    if (e) { e.status = 'ready'; e.duration = f.dur; e.error = null; e.title = nameOf(id); }
+    else q.episodes.push({ id, title: nameOf(id), url: '', status: 'ready', duration: f.dur });
+  }
+  await saveQueue(q);
+  await publish(q);
+  renderQueue(q);
+}
+
+document.querySelectorAll('input[name=when]').forEach(r => { r.onchange = () => { $('atBox').hidden = !$('wAt').checked; }; });
+$('go').onclick = () => run(async () => {
+  if (!picked.length) throw new Error('Tick at least one video first.');
+  let ms;
+  if ($('wNow').checked) ms = Date.now() + 30000;
+  else {
+    if (!$('at').value) throw new Error('Choose a start time.');
+    ms = new Date($('at').value).getTime();
+  }
+  await startLib(ms);
+  setTimeout(() => loadSchedule().catch(() => {}), 6000);   // the Worker caches the schedule for 5 s
+});
+$('libRefresh').onclick = () => run(loadLibrary);
+$('libMore').onclick = () => { libShow += 30; renderLib(); };
+
+// ---- on air: exactly what the player reads ----
+const rel = ms => {
+  const s = Math.round(Math.abs(ms) / 1000);
+  if (s < 90) return s + ' s';
+  if (s < 5400) return Math.round(s / 60) + ' min';
+  return Math.floor(s / 3600) + ' h ' + String(Math.round((s % 3600) / 60)).padStart(2, '0') + ' min';
+};
+const tm = ms => new Date(ms).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+async function loadSchedule() {
+  const r = await fetch('/schedule?t=' + Date.now(), { cache: 'no-store' });
+  let s = {};
+  try { s = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error('Schedule: ' + (s.error || 'HTTP ' + r.status));
+  const now = s.serverNow || Date.now();
+  const eps = (s.episodes || []).filter(e => e.status === 'ready');
+  $('schNote').textContent = eps.length ? 'Server time ' + tm(now) : 'Nothing is scheduled.';
+  const ul = $('sch');
+  ul.textContent = '';
+  eps.forEach(e => {
+    const end = e.start + e.duration * 1000;
+    const li = document.createElement('li'); li.className = 'row';
+    const box = document.createElement('div'); box.className = 'grow';
+    const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = e.title || e.id;
+    const mt = document.createElement('div'); mt.className = 'meta'; mt.textContent = tm(e.start) + ' – ' + tm(end);
+    box.append(nm, mt);
+    const chip = document.createElement('span');
+    if (now >= end) { chip.className = 'chip'; chip.textContent = 'Ended'; }
+    else if (now >= e.start) { chip.className = 'chip live'; chip.textContent = 'Live'; }
+    else { chip.className = 'chip next'; chip.textContent = 'In ' + rel(e.start - now); }
+    li.append(box, chip);
+    ul.append(li);
+  });
+}
+$('schRefresh').onclick = () => run(loadSchedule);
+
+// ---- queue (videos waiting for Kaggle) ----
+function syncTitles(q) {
+  titles = { ...(q.settings.titles || {}) };
+  q.episodes.forEach(e => { if (e.title && e.title !== e.id && !titles[e.id]) titles[e.id] = e.title; });
+}
+function renderQueue(q) {
+  syncTitles(q);
+  renderLib();
+  const ul = $('queue');
+  ul.textContent = '';
+  if (!q.episodes.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'The queue is empty.'; ul.append(li); return; }
+  for (const e of q.episodes) {
+    const li = document.createElement('li'); li.className = 'row';
+    const box = document.createElement('div'); box.className = 'grow';
+    const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = e.title || e.id;
+    const mt = document.createElement('div'); mt.className = 'meta'; mt.textContent = e.error ? e.error : e.id;
+    box.append(nm, mt);
+    const chip = document.createElement('span'); chip.className = 'chip ' + e.status; chip.textContent = e.status;
+    const x = document.createElement('button'); x.className = 'small'; x.textContent = 'Remove'; x.onclick = () => run(() => removeEp(e.id));
+    li.append(box, chip, x);
+    ul.append(li);
+  }
+}
+async function refreshQueue() { renderQueue(await load()); }
+
+async function removeEp(id) {
+  const q = await load();
+  q.episodes = q.episodes.filter(e => e.id !== id);
+  if (q.settings.playlist) q.settings.playlist = q.settings.playlist.filter(x => x !== id);
+  await saveQueue(q);
+  renderQueue(q);
+  if (q.settings.first_start && readyList(q).length) await publish(q);
+}
+$('queueRefresh').onclick = () => run(refreshQueue);
+
+async function addLines(lines) {
+  const q = await load();
+  const used = new Set([...q.episodes.map(e => e.id), ...lib.map(x => x.id)]);   // queue AND videos already in the library
+  let n = Math.max(0, ...[...used].map(id => +((id.match(/^ep(\d+)$/) || [])[1] || 0)));
+  for (const l of lines) {
+    n++;
+    let title = 'Episode ' + n, url = l;
+    if (l.includes('|')) {
+      const i = l.indexOf('|');
+      title = l.slice(0, i).trim() || title;
+      url = l.slice(i + 1).trim();
+    }
+    q.episodes.push({ id: 'ep' + String(n).padStart(2, '0'), title, url, status: 'queued' });
+  }
+  await saveQueue(q);
+  renderQueue(q);
+}
+$('add').onclick = () => run(async () => {
+  const link = $('newLink').value.trim();
+  if (!link) throw new Error('Paste the video link.');
+  const name = $('newName').value.trim().replace(/\|/g, '-');
+  await addLines([name ? name + ' | ' + link : link]);
+  $('newName').value = '';
+  $('newLink').value = '';
+});
+$('addMany').onclick = () => run(async () => {
+  const lines = $('links').value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!lines.length) throw new Error('Paste at least one link.');
+  await addLines(lines);
+  $('links').value = '';
+});
+
+// ---- encoder: start it from here and watch it work ----
+const STAGES = { waiting: [0, 0, 'Waiting'], downloading: [0, 20, 'Downloading'], analyzing: [20, 22, 'Checking the video'], encoding: [22, 70, 'Encoding'],
+                 uploading: [70, 98, 'Uploading'], finishing: [98, 99, 'Finishing'], ready: [100, 100, 'Ready'], failed: [100, 100, 'Failed'] };
+const itemPct = it => { const s = STAGES[it.stage] || [0, 0]; return s[0] + (s[1] - s[0]) * ((it.pct == null ? 0 : it.pct) / 100); };
+let requestedAt = 0, pollTimer = null, lastShownState = '';
+const ago = ms => { const s = Math.round(ms / 1000); return s < 90 ? s + ' s' : Math.round(s / 60) + ' min'; };
+
+async function runEncoder(previewsOnly) {
+  if (!token || !repo) throw new Error('Connect your GitHub repository first.');
+  const q = await load();
+  if (!previewsOnly && !q.episodes.some(e => ['queued', 'failed', 'processing'].includes(e.status))) throw new Error('Nothing to encode. Add a video to the queue first.');
+  const r = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/run-encoder.yml/dispatches', {
+    method: 'POST', headers: { ...hdr(), 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: 'main' }) });
+  if (r.status !== 204) throw new Error(r.status === 404 || r.status === 403
+    ? 'GitHub would not start the encoder (HTTP ' + r.status + '). The token needs "Actions: read and write", and the file run-encoder.yml must exist in the repo.'
+    : 'Could not start the encoder (HTTP ' + r.status + ').');
+  requestedAt = Date.now();
+  await pollOnce();
+  startPolling();
+}
+$('runEnc').onclick = () => run(() => runEncoder(false));
+$('libPrev').onclick = () => run(() => runEncoder(true));
+
+async function readProgress() {
+  const r = await fetch(api('progress.json') + '?ref=status&t=' + Date.now(), { headers: hdr(), cache: 'no-store' });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error('Progress: HTTP ' + r.status);
+  const j = await r.json();
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+}
+
+function showEnc(chip, chipClass, msg, items, pct) {
+  $('encStatus').hidden = false;
+  $('encChip').textContent = chip; $('encChip').className = 'chip ' + chipClass;
+  $('encMsg').textContent = msg;
+  $('encBar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+  const ul = $('encItems'); ul.textContent = '';
+  (items || []).forEach(it => {
+    const li = document.createElement('li'); li.className = 'item';
+    const top = document.createElement('div'); top.className = 'top';
+    const left = document.createElement('div'); left.className = 'grow';
+    const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = it.title || it.id;
+    const st = (STAGES[it.stage] || [0, 0, it.stage])[2];
+    const mt = document.createElement('div'); mt.className = 'meta';
+    mt.textContent = st + (it.stage === 'failed' ? (it.note ? ': ' + it.note : '') : (it.note ? ' · ' + it.note : ''));
+    left.append(nm, mt);
+    const p = document.createElement('div'); p.className = 'meta'; p.textContent = Math.round(itemPct(it)) + '%';
+    top.append(left, p);
+    const bar = document.createElement('div'); bar.className = 'bar mini'; const i = document.createElement('i');
+    i.style.width = itemPct(it) + '%'; if (it.stage === 'failed') i.style.background = 'var(--bad)'; if (it.stage === 'ready') i.style.background = 'var(--ok)';
+    bar.append(i);
+    li.append(top, bar); ul.append(li);
+  });
+}
+
+async function pollOnce() {
+  const p = await readProgress();
+  const before = lastShownState; lastShownState = p ? p.state : '';
+  const now = Date.now();
+  if (requestedAt && (!p || p.updated < requestedAt)) {
+    const waited = now - requestedAt;
+    showEnc('Starting', 'run', 'Waiting for Kaggle to start (' + ago(waited) + ')…' + (waited > 360000 ? ' Kaggle is slow to start. It may be queued, or the run failed: open the Actions tab on GitHub.' : ''), [], 2);
+    return true;
+  }
+  if (!p) { $('encStatus').hidden = true; return false; }
+  const items = p.items || [];
+  const pct = items.length ? items.reduce((s, it) => s + itemPct(it), 0) / items.length : (p.state === 'done' ? 100 : 0);
+  const age = now - p.updated;
+  if (p.state === 'running') {
+    if (age > 240000) { showEnc('Stalled?', 'failed', 'No news from Kaggle for ' + ago(age) + '. The run may have stopped.', items, pct); return age < 1800000; }
+    showEnc('Running', 'run', p.message || 'Working…', items, pct);
+    return true;
+  }
+  if (age < 1800000) showEnc(p.state === 'done' ? 'Done' : 'Error', p.state === 'done' ? 'ready' : 'failed', p.message || '', items, p.state === 'done' ? 100 : pct);
+  else $('encStatus').hidden = true;
+  if (before === 'running' && p.state !== 'running') { requestedAt = 0; loadLibrary().catch(() => {}); refreshQueue().catch(() => {}); }
+  return false;
+}
+function startPolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(async () => {
+    if (document.hidden) return;
+    try { const again = await pollOnce(); if (!again) stopPolling(); } catch (e) { /* try again in 5 s */ }
+  }, 5000);
+}
+function stopPolling() { clearInterval(pollTimer); pollTimer = null; }
+
+// ---- connection ----
+$('connect').onclick = () => {
+  repo = $('repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+  token = $('token').value.trim();
+  if (!repo || !token) { toast('Enter the repository and the token.', 'err'); return; }
+  try { localStorage.setItem('gh_token', token); localStorage.setItem('gh_repo', repo); } catch (e) {}
+  $('token').value = '';
+  showConn();
+  run(refreshQueue);
+};
+$('change').onclick = () => {
+  token = '';
+  try { localStorage.removeItem('gh_token'); } catch (e) {}
+  $('repo').value = repo;
+  showConn();
+};
+
+// ---- stream links (tap to copy) ----
+$('l720').textContent = location.origin + '/stream.m3u8';
+$('l1080').textContent = location.origin + '/stream_hd.m3u8';
+document.querySelectorAll('[data-copy]').forEach(b => {
+  b.onclick = async () => {
+    const url = location.origin + b.dataset.copy;
+    try { await navigator.clipboard.writeText(url); toast('Link copied', 'ok'); }
+    catch (e) { toast(url); }
+  };
+});
+
+// ---- start ----
+showConn();
+{
+  const d = new Date(Date.now() + 10 * 60000);
+  d.setSeconds(0, 0);
+  $('at').value = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+loadLibrary().catch(e => toast(e.message, 'err'));
+loadSchedule().catch(e => toast(e.message, 'err'));
+if (token && repo) {
+  refreshQueue().catch(e => toast(e.message, 'err'));
+  pollOnce().then(again => { if (again) startPolling(); }).catch(() => {});
+}
+</script>
+</body>
+</html>
