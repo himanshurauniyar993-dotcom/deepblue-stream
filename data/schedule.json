@@ -2,11 +2,11 @@
  "loop": false,
  "episodes": [
   {
-   "id": "test",
-   "title": "test",
+   "id": "ep05",
+   "title": "Bro",
    "start": 1798113775523,
-   "duration": 20,
-   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/test/index.m3u8",
+   "duration": 53.02,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep05/index.m3u8",
    "status": "ready"
   }
  ]
