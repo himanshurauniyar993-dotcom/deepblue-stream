@@ -1,15 +1,7 @@
 {
- "state": "done",
- "message": "1 ready",
- "started": 1798115075907,
- "updated": 1798115108287,
- "items": [
-  {
-   "id": "ep06",
-   "title": "Senpai Spider",
-   "stage": "ready",
-   "pct": 100,
-   "note": "0.2 min"
-  }
- ]
+ "state": "running",
+ "message": "Nothing to encode",
+ "started": 1798115753456,
+ "updated": 1798115753957,
+ "items": []
 }
