@@ -7,13 +7,6 @@
  },
  "episodes": [
   {
-   "id": "ep01",
-   "title": "ep01",
-   "url": "",
-   "status": "ready",
-   "duration": 1420.0436359999953
-  },
-  {
    "id": "ep02",
    "title": "ep02",
    "url": "",
