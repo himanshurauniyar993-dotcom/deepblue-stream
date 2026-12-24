@@ -1,24 +1,15 @@
 {
  "settings": {
   "first_start": 1798113775523,
-  "playlist": [
-   "test"
-  ]
+  "playlist": []
  },
  "episodes": [
   {
-   "id": "ep03",
-   "title": "ep03",
+   "id": "ep02",
+   "title": "ep02",
    "url": "",
    "status": "ready",
-   "duration": 710.5433350000019
-  },
-  {
-   "id": "test",
-   "title": "test",
-   "url": "",
-   "status": "ready",
-   "duration": 20
+   "duration": 61.09436599999997
   },
   {
    "id": "ep05",
