@@ -1,7 +1,33 @@
 {
  "settings": {
-  "first_start": 1798045417814,
-  "playlist": []
+  "first_start": 1798095960000,
+  "playlist": [
+   "ep01",
+   "ep02",
+   "ep03"
+  ]
  },
- "episodes": []
+ "episodes": [
+  {
+   "id": "ep01",
+   "title": "ep01",
+   "url": "",
+   "status": "ready",
+   "duration": 1420.0436359999953
+  },
+  {
+   "id": "ep02",
+   "title": "ep02",
+   "url": "",
+   "status": "ready",
+   "duration": 61.09436599999997
+  },
+  {
+   "id": "ep03",
+   "title": "ep03",
+   "url": "",
+   "status": "ready",
+   "duration": 710.5433350000019
+  }
+ ]
 }
