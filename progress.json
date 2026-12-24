@@ -1,7 +1,15 @@
 {
- "state": "done",
- "message": "Nothing to encode",
- "started": 1798115876561,
- "updated": 1798115879219,
- "items": []
+ "state": "running",
+ "message": "Encoding 1 video(s)",
+ "started": 1798121801014,
+ "updated": 1798121801348,
+ "items": [
+  {
+   "id": "ep07",
+   "title": "Gugu",
+   "stage": "waiting",
+   "pct": 0,
+   "note": ""
+  }
+ ]
 }
