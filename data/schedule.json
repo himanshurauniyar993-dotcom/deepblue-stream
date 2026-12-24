@@ -2,18 +2,18 @@
  "loop": false,
  "episodes": [
   {
-   "id": "ep05",
-   "title": "Bro",
-   "start": 1798113775523,
-   "duration": 53.02,
-   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep05/index.m3u8",
+   "id": "ep02",
+   "title": "ep02",
+   "start": 1798115193740,
+   "duration": 61.09436599999997,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep02/index.m3u8",
    "status": "ready"
   },
   {
    "id": "ep06",
    "title": "Senpai Spider",
-   "start": 1798113828543,
-   "duration": 14.467,
+   "start": 1798115254834.366,
+   "duration": 14.466666,
    "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep06/index.m3u8",
    "status": "ready"
   }
