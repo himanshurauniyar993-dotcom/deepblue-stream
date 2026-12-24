@@ -1,6 +1,6 @@
 {
  "settings": {
-  "first_start": 1798115193740,
+  "first_start": 1798115345020,
   "playlist": [
    "ep02",
    "ep06"
@@ -31,7 +31,8 @@
    "title": "ep02",
    "url": "",
    "status": "ready",
-   "duration": 61.09436599999997
+   "duration": 61.09436599999997,
+   "error": null
   }
  ]
 }
