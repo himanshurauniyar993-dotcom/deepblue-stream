@@ -1,0 +1,15 @@
+{
+ "state": "running",
+ "message": "Encoding 1 video(s)",
+ "started": 1798114440886,
+ "updated": 1798114441253,
+ "items": [
+  {
+   "id": "ep05",
+   "title": "Bro",
+   "stage": "waiting",
+   "pct": 0,
+   "note": ""
+  }
+ ]
+}
