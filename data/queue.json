@@ -19,8 +19,9 @@
    "id": "ep06",
    "title": "Senpai Spider",
    "url": "https://ia601601.us.archive.org/16/items/anifinix-stream-1775657483982/f1357432-c367-45dd-b68d-4af414712fa5.mp4",
-   "status": "processing",
-   "error": null
+   "status": "ready",
+   "error": null,
+   "duration": 14.467
   }
  ]
 }
