@@ -2,11 +2,11 @@
  "loop": false,
  "episodes": [
   {
-   "id": "ep08",
-   "title": "001",
-   "start": 1798218653327,
-   "duration": 1420.0436359999953,
-   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep08/index.m3u8",
+   "id": "ep04",
+   "title": "ep04",
+   "start": 1798218731910,
+   "duration": 805.76,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep04/index.m3u8",
    "status": "ready"
   }
  ]
