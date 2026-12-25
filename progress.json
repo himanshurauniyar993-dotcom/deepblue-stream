@@ -2,13 +2,13 @@
  "state": "running",
  "message": "Encoding 1 video(s)",
  "started": 1798217367175,
- "updated": 1798217731895,
+ "updated": 1798217738013,
  "items": [
   {
    "id": "ep08",
    "title": "001",
    "stage": "encoding",
-   "pct": 28.5,
+   "pct": 29.3,
    "note": "1080p source"
   }
  ]
