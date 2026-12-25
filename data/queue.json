@@ -1,8 +1,8 @@
 {
  "settings": {
-  "first_start": 1798122868758,
+  "first_start": 1798215236985,
   "playlist": [
-   "ep04"
+   "ep06"
   ],
   "titles": {
    "ep01": "yoo"
@@ -23,7 +23,7 @@
    "url": "https://ia601601.us.archive.org/16/items/anifinix-stream-1775657483982/f1357432-c367-45dd-b68d-4af414712fa5.mp4",
    "status": "ready",
    "error": null,
-   "duration": 14.467,
+   "duration": 14.466667000000001,
    "redo": false
   },
   {
