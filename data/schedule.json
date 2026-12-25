@@ -2,11 +2,11 @@
  "loop": false,
  "episodes": [
   {
-   "id": "ep04",
-   "title": "ep04",
-   "start": 1798122868758,
-   "duration": 805.76,
-   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep04/index.m3u8",
+   "id": "ep06",
+   "title": "Senpai Spider",
+   "start": 1798215236985,
+   "duration": 14.466667000000001,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep06/index.m3u8",
    "status": "ready"
   }
  ]
