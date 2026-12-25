@@ -2,13 +2,13 @@
  "state": "running",
  "message": "Encoding 1 video(s)",
  "started": 1798215899698,
- "updated": 1798216392051,
+ "updated": 1798216398199,
  "items": [
   {
    "id": "ep07",
    "title": "Gugu",
    "stage": "encoding",
-   "pct": 73.0,
+   "pct": 74.1,
    "note": "1080p source"
   }
  ]
