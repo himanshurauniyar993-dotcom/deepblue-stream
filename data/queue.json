@@ -47,7 +47,7 @@
    "id": "ep07",
    "title": "Gugu",
    "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Bandbudh%20aur%20Budbak%202.0%20S01E01%20%5BRareToonsIndia%5D.mkv?download=true",
-   "status": "ready",
+   "status": "queued",
    "error": null,
    "duration": 805.76,
    "redo": true
