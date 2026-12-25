@@ -1,8 +1,9 @@
 {
  "settings": {
-  "first_start": 1798215309169,
+  "first_start": 1798215537757,
   "playlist": [
-   "ep06"
+   "ep06",
+   "ep07"
   ],
   "titles": {
    "ep01": "yoo"
@@ -45,7 +46,7 @@
    "id": "ep07",
    "title": "Gugu",
    "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Bandbudh%20aur%20Budbak%202.0%20S01E01%20%5BRareToonsIndia%5D.mkv?download=true",
-   "status": "queued",
+   "status": "ready",
    "error": null,
    "duration": 805.76,
    "redo": true
