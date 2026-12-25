@@ -1,15 +1,15 @@
 {
- "state": "done",
- "message": "1 ready",
- "started": 1798215899698,
- "updated": 1798216586075,
+ "state": "running",
+ "message": "Encoding 1 video(s)",
+ "started": 1798217367175,
+ "updated": 1798217367441,
  "items": [
   {
-   "id": "ep07",
-   "title": "Gugu",
-   "stage": "ready",
-   "pct": 100,
-   "note": "13.4 min"
+   "id": "ep08",
+   "title": "001",
+   "stage": "waiting",
+   "pct": 0,
+   "note": ""
   }
  ]
 }
