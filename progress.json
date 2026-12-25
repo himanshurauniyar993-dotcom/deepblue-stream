@@ -1,8 +1,8 @@
 {
- "state": "running",
- "message": "Encoding 1 video(s)",
+ "state": "done",
+ "message": "1 ready",
  "started": 1798215129025,
- "updated": 1798215168945,
+ "updated": 1798215170480,
  "items": [
   {
    "id": "ep06",
