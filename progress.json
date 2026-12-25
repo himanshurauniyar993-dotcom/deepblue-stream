@@ -2,14 +2,14 @@
  "state": "running",
  "message": "Encoding 1 video(s)",
  "started": 1798215129025,
- "updated": 1798215139980,
+ "updated": 1798215146806,
  "items": [
   {
    "id": "ep06",
    "title": "Senpai Spider",
    "stage": "downloading",
-   "pct": 49.3,
-   "note": "2 MB"
+   "pct": 74.0,
+   "note": "3 MB"
   }
  ]
 }
