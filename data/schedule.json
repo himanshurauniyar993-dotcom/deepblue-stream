@@ -4,9 +4,17 @@
   {
    "id": "ep06",
    "title": "Senpai Spider",
-   "start": 1798215309169,
+   "start": 1798215537757,
    "duration": 14.466667000000001,
    "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep06/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep07",
+   "title": "Gugu",
+   "start": 1798215552223.667,
+   "duration": 805.76,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep07/index.m3u8",
    "status": "ready"
   }
  ]
