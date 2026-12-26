@@ -1,8 +1,18 @@
 {
  "settings": {
-  "first_start": 1798252988392,
+  "first_start": 1798260965675,
   "playlist": [
-   "ep09"
+   "test",
+   "ep10",
+   "ep09",
+   "ep08",
+   "ep07",
+   "ep06",
+   "ep05",
+   "ep04",
+   "ep03",
+   "ep02",
+   "ep01"
   ],
   "titles": {
    "ep01": "yoo"
@@ -15,7 +25,7 @@
    "url": "https://ia800604.us.archive.org/29/items/1-minute-math-degree-measure/1-Minute%20Math_%20Degree%20Measure.mp4",
    "status": "ready",
    "error": null,
-   "duration": 53.02
+   "duration": 53.019636
   },
   {
    "id": "ep06",
@@ -39,7 +49,8 @@
    "title": "test",
    "url": "",
    "status": "ready",
-   "duration": 20
+   "duration": 20,
+   "error": null
   },
   {
    "id": "ep07",
@@ -90,8 +101,15 @@
    "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Kaiju%20No%20%208%20S01E01%20%5BRareToonsIndia%5D_1080P%20FHD.mp4?download=true",
    "status": "ready",
    "error": null,
-   "duration": 1420.044,
+   "duration": 1420.0436359999953,
    "redo": false
+  },
+  {
+   "id": "ep03",
+   "title": "ep03",
+   "url": "",
+   "status": "ready",
+   "duration": 710.5433350000019
   }
  ]
 }
