@@ -2,14 +2,14 @@
  "state": "running",
  "message": "Encoding 2 video(s)",
  "started": 1798251851166,
- "updated": 1798252621706,
+ "updated": 1798252624491,
  "items": [
   {
    "id": "ep09",
    "title": "Ya Wala Copytop off",
-   "stage": "uploading",
-   "pct": 100.0,
-   "note": "1080p avg 1.4 max 2.9 MB; 720p avg 0.7 max 1.4 MB"
+   "stage": "finishing",
+   "pct": 100,
+   "note": ""
   },
   {
    "id": "ep10",
