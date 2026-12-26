@@ -88,7 +88,8 @@
    "id": "ep10",
    "title": "Copytop",
    "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Kaiju%20No%20%208%20S01E01%20%5BRareToonsIndia%5D_1080P%20FHD.mp4?download=true",
-   "status": "queued"
+   "status": "processing",
+   "error": null
   }
  ]
 }
