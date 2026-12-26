@@ -1,15 +1,22 @@
 {
- "state": "done",
- "message": "1 ready",
- "started": 1798217367175,
- "updated": 1798218559741,
+ "state": "running",
+ "message": "Encoding 2 video(s)",
+ "started": 1798251851166,
+ "updated": 1798251851492,
  "items": [
   {
-   "id": "ep08",
-   "title": "001",
-   "stage": "ready",
-   "pct": 100,
-   "note": "23.7 min"
+   "id": "ep09",
+   "title": "Ya Wala Copytop off",
+   "stage": "waiting",
+   "pct": 0,
+   "note": ""
+  },
+  {
+   "id": "ep10",
+   "title": "Copytop",
+   "stage": "waiting",
+   "pct": 0,
+   "note": ""
   }
  ]
 }
