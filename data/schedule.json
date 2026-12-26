@@ -2,11 +2,91 @@
  "loop": false,
  "episodes": [
   {
+   "id": "test",
+   "title": "test",
+   "start": 1798260965675,
+   "duration": 20,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/test/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep10",
+   "title": "Copytop",
+   "start": 1798260985675,
+   "duration": 1420.0436359999953,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep10/index.m3u8",
+   "status": "ready"
+  },
+  {
    "id": "ep09",
    "title": "Ya Wala Copytop off",
-   "start": 1798252988392,
+   "start": 1798262405718.636,
    "duration": 805.76,
    "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep09/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep08",
+   "title": "001",
+   "start": 1798263211478.636,
+   "duration": 1420.0436359999953,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep08/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep07",
+   "title": "Gugu",
+   "start": 1798264631522.272,
+   "duration": 805.76,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep07/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep06",
+   "title": "Senpai Spider",
+   "start": 1798265437282.272,
+   "duration": 14.466667000000001,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep06/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep05",
+   "title": "Bro",
+   "start": 1798265451748.939,
+   "duration": 53.019636,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep05/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep04",
+   "title": "ep04",
+   "start": 1798265504768.575,
+   "duration": 805.76,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep04/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep03",
+   "title": "ep03",
+   "start": 1798266310528.575,
+   "duration": 710.5433350000019,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep03/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep02",
+   "title": "ep02",
+   "start": 1798267021071.91,
+   "duration": 61.09436599999997,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep02/index.m3u8",
+   "status": "ready"
+  },
+  {
+   "id": "ep01",
+   "title": "yoo",
+   "start": 1798267082166.276,
+   "duration": 1420.0436359999953,
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep01/index.m3u8",
    "status": "ready"
   }
  ]
