@@ -2,11 +2,11 @@
  "loop": false,
  "episodes": [
   {
-   "id": "ep07",
-   "title": "Gugu",
-   "start": 1798251665001,
+   "id": "ep09",
+   "title": "Ya Wala Copytop off",
+   "start": 1798252976065,
    "duration": 805.76,
-   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep07/index.m3u8",
+   "playlist": "https://huggingface.co/datasets/jpingovernmen/watch-party-files/resolve/main/ep09/index.m3u8",
    "status": "ready"
   }
  ]
