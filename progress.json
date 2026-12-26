@@ -2,7 +2,7 @@
  "state": "running",
  "message": "Encoding 2 video(s)",
  "started": 1798251851166,
- "updated": 1798253011052,
+ "updated": 1798253017179,
  "items": [
   {
    "id": "ep09",
@@ -15,7 +15,7 @@
    "id": "ep10",
    "title": "Copytop",
    "stage": "encoding",
-   "pct": 34.6,
+   "pct": 35.3,
    "note": "1080p source"
   }
  ]
