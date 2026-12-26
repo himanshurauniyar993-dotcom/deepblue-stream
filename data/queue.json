@@ -79,7 +79,8 @@
    "id": "ep09",
    "title": "Ya Wala Copytop off",
    "url": "https://huggingface.co/buckets/jpingovernmen/Anifinix-data-Center/resolve/Bandbudh%20aur%20Budbak%202.0%20S01E01%20%5BRareToonsIndia%5D.mkv?download=true",
-   "status": "queued"
+   "status": "processing",
+   "error": null
   },
   {
    "id": "ep10",
